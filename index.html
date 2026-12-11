@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Virna Apriyanti</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink:#f8c8dc;
+  --soft:#fff0f5;
+  --dusty:#c77d9b;
+  --rose:#a84f72;
+  --gold:#d6ad82;
+  --white:#fffafd;
+  --text:#593b4b;
+}
+
+* { box-sizing:border-box; scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:linear-gradient(135deg,#fff7fa,#fce1ed,#fff0f5,#f6d5e3);
+  overflow-x:hidden;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 7%;
+  background:rgba(255,250,253,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #edc3d4;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:bold;
+  color:var(--rose);
+}
+
+nav a {
+  color:var(--rose);
+  text-decoration:none;
+  font-size:12px;
+  margin:0 7px;
+  font-weight:600;
+}
+
+nav a:hover { color:var(--gold); }
+
+section {
+  padding:75px 9%;
+  scroll-margin-top:65px;
+}
+
+.hero {
+  min-height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  background:radial-gradient(circle,#fffafd,#f9d7e5,#eebbd0);
+}
+
+.eyebrow {
+  letter-spacing:4px;
+  color:var(--dusty);
+  font-size:12px;
+  font-weight:bold;
+}
+
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+}
+
+.hero h1 {
+  font-size:clamp(43px,9vw,82px);
+  line-height:1.1;
+  margin:18px 0;
+  color:#a84f72;
+  text-shadow:3px 4px 0 #f5c5d9;
+}
+
+.hero p {
+  max-width:520px;
+  line-height:1.8;
+  color:#795367;
+}
+
+.btn {
+  display:inline-block;
+  padding:13px 25px;
+  margin-top:20px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#c77d9b,#a84f72);
+  color:white;
+  text-decoration:none;
+  box-shadow:0 7px 18px #bd779b55;
+  transition:.3s;
+}
+
+.btn:hover { transform:translateY(-4px); }
+
+.bow {
+  font-size:65px;
+  animation:float 3s ease-in-out infinite;
+  filter:drop-shadow(0 8px 8px #bd779b55);
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50% { transform:translateY(-15px) rotate(5deg); }
+}
+
+.heart {
+  position:absolute;
+  color:#c77d9b;
+  opacity:.6;
+  animation:float 4s infinite;
+}
+
+.heart.one { top:18%;left:10%; }
+.heart.two { top:65%;right:12%;animation-delay:1s; }
+.heart.three { top:35%;right:20%;animation-delay:2s; }
+
+.section-title {
+  text-align:center;
+  color:var(--rose);
+  font-size:35px;
+  margin-bottom:12px;
+}
+
+.subtitle {
+  text-align:center;
+  color:#997184;
+  margin-bottom:35px;
+  font-size:14px;
+}
+
+.card {
+  background:rgba(255,255,255,.75);
+  border:1px solid #edc4d6;
+  border-radius:23px;
+  padding:25px;
+  margin:18px 0;
+  box-shadow:0 10px 25px #b86e8c18;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 15px 30px #b86e8c30;
+}
+
+.card h3 { color:var(--rose);font-size:22px; }
+
+.card p,.card li {
+  font-size:14px;
+  line-height:1.8;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+
+.tag {
+  display:inline-block;
+  padding:8px 13px;
+  border-radius:20px;
+  margin:5px;
+  background:#f8dce8;
+  color:#96506f;
+  font-size:12px;
+}
+
+.timeline {
+  border-left:3px solid #d69bb5;
+  padding-left:22px;
+  margin-left:10px;
+}
+
+.timeline .card { position:relative; }
+
+.timeline .card:before {
+  content:"";
+  position:absolute;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:#c77d9b;
+  left:-30px;
+  top:30px;
+}
+
+.skills {
+  height:9px;
+  background:#f5dce7;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0 20px;
+}
+
+.skills span {
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#d99ab6,#a84f72);
+  border-radius:20px;
+}
+
+.contact {
+  text-align:center;
+  background:linear-gradient(135deg,#f5d4e2,#fff2f7);
+  border-radius:30px;
+  padding:35px 20px;
+}
+
+.contact a {
+  color:#a84f72;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+footer {
+  padding:25px;
+  text-align:center;
+  font-size:12px;
+  color:#986b80;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:600px) {
+  nav { padding:12px 4%; }
+  nav a { font-size:10px;margin:0 3px; }
+  .logo { font-size:17px; }
+  section { padding:60px 6%; }
+  .section-title { font-size:30px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Virna ♡</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <span class="heart one">♡</span>
+  <span class="heart two">✧</span>
+  <span class="heart three">♡</span>
+
+  <div class="bow">🎀</div>
+  <div class="eyebrow">WELCOME TO MY CREATIVE SPACE</div>
+  <h1>Virna<br>Apriyanti</h1>
+  <p>
+    Creative Portfolio<br>
+    Siap Belajar • Siap Bekerja • Siap Berkembang
+  </p>
+  <a href="#about" class="btn">Explore My Portfolio ♡</a>
+</section>
+
+<section id="about" class="reveal">
+  <h2 class="section-title">About Me ♡</h2>
+  <p class="subtitle">Get to know me a little better</p>
+  <div class="card">
+    <h3>Halo, saya Virna Apriyanti!</h3>
+    <p>
+      Saya merupakan lulusan SMK Negeri 2 Balikpapan,
+      jurusan Manajemen Perkantoran dan Layanan Bisnis.
+      Saya pribadi yang ramah, disiplin, senang bertemu
+      orang baru, serta memiliki semangat untuk terus belajar
+      dan berkembang.
+    </p>
+    <p>
+      Saya memiliki kemampuan bekerja sama dalam tim,
+      bertanggung jawab, berkomunikasi dengan baik,
+      dan siap menghadapi pengalaman baru.
+    </p>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <h2 class="section-title">Education ♡</h2>
+  <p class="subtitle">My educational journey</p>
+  <div class="card">
+    <h3>SMK Negeri 2 Balikpapan</h3>
+    <span class="tag">2023 – 2026</span>
+    <span class="tag">Manajemen Perkantoran dan Layanan Bisnis</span>
+    <p>
+      Mempelajari administrasi perkantoran, korespondensi,
+      pengelolaan dokumen, pengolahan data, serta pelayanan
+      kepada pelanggan.
+    </p>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <h2 class="section-title">My Experience ♡</h2>
+  <p class="subtitle">Organization and internship journey</p>
+
+  <div class="timeline">
+    <div class="card">
+      <h3>Anggota PMR</h3>
+      <p>
+        Mengikuti kegiatan Palang Merah Remaja dan belajar
+        pertolongan pertama, kedisiplinan, tanggung jawab,
+        kerja sama, komunikasi, serta kepedulian terhadap sesama.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Koordinator Perlengkapan Obat PMR</h3>
+      <p>
+        Mengelola persediaan obat dan perlengkapan P3K,
+        memeriksa stok serta tanggal kedaluwarsa, dan
+        menyiapkan perlengkapan untuk kegiatan sekolah.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Panitia LDK PMR – Divisi Acara</h3>
+      <p>
+        Membantu menyusun konsep kegiatan, rundown,
+        materi, permainan, dan sesi kepemimpinan.
+        Berkoordinasi dalam persiapan tempat, perlengkapan,
+        serta waktu pelaksanaan.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Telkom Regional 6 Kalimantan</h3>
+      <span class="tag">Januari – Maret 2025</span>
+      <p><b>Divisi Telkom Akses</b></p>
+      <p>
+        Melaksanakan audit dan verifikasi dokumen,
+        pengolahan data statistik dasar, serta pengarsipan.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Kantor Dinas Pemerintahan Kota</h3>
+      <span class="tag">Juli – September 2025</span>
+      <p><b>Divisi Humas dan Keprotokolan</b></p>
+      <p>
+        Membantu pengelolaan arsip fisik dan digital,
+        pelayanan tamu, korespondensi, serta persiapan
+        rapat dan kegiatan.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <h2 class="section-title">My Skills ♡</h2>
+  <p class="subtitle">Things I can do and keep developing</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Hard Skills</h3>
+      <span class="tag">Administrasi Perkantoran</span>
+      <span class="tag">Pengarsipan</span>
+      <span class="tag">Korespondensi</span>
+      <span class="tag">Microsoft Word</span>
+      <span class="tag">Microsoft Excel</span>
+      <span class="tag">Pengolahan Data</span>
+      <span class="tag">Data Entry</span>
+      <span class="tag">Operasional Kantor</span>
+    </div>
+
+    <div class="card">
+      <h3>Personal Skills</h3>
+      <span class="tag">Teamwork</span>
+      <span class="tag">Communication</span>
+      <span class="tag">Discipline</span>
+      <span class="tag">Responsibility</span>
+      <span class="tag">Time Management</span>
+      <span class="tag">Initiative</span>
+      <span class="tag">Adaptability</span>
+      <span class="tag">Problem Solving</span>
+    </div>
+
+    <div class="card">
+      <h3>Software Skills</h3>
+      <span class="tag">Google Workspace</span>
+      <span class="tag">Microsoft Office</span>
+      <span class="tag">Microsoft PowerPoint</span>
+      <span class="tag">Other</span>
+    </div>
+  </div>
+</section>
+
+<section id="certificates" class="reveal">
+  <h2 class="section-title">Certificates ♡</h2>
+  <p class="subtitle">My certificates and achievements</p>
+  <div class="card">
+    <h3>Certificate Gallery 🎀</h3>
+    <p>
+      Bagian ini disediakan untuk menampilkan sertifikat
+      dan bukti kegiatan yang pernah diikuti.
+    </p>
+    <p>
+      Sertifikat dapat ditambahkan sebagai gambar
+      setelah website berhasil diterbitkan.
+    </p>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="contact">
+    <div class="bow">🎀</div>
+    <h2 class="section-title">Let's Connect!</h2>
+    <p>Thank you for visiting my portfolio ♡</p>
+    <p>Instagram: <a href="https://instagram.com/vvnapr__">@vvnapr__</a></p>
+    <p>TikTok: <a href="https://tiktok.com/@orreobobaxx">@orreobobaxx</a></p>
+    <p>Email: <a href="mailto:virnaapriyanti53@gmail.com">virnaapriyanti53@gmail.com</a></p>
+  </div>
+</section>
+
+<footer>
+  Made with ♡ by Virna Apriyanti | 2026
+  <br>Thank you for being here 🎀
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
